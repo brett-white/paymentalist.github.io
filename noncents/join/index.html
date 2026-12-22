@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You’re invited to share a budget — Noncents</title>
+    <meta name="description" content="Someone wants to share a budget with you in the Noncents app.">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+    <!-- Loads nothing from other companies. The code is the part of the link
+         after the #, which browsers don't send to the website. -->
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #5246EF; color: #27234B; line-height: 1.5;
+            min-height: 100vh; display: flex; flex-direction: column;
+        }
+        header { color: #fff; text-align: center; padding: 2.5rem 1.5rem 2rem; }
+        header svg { height: 44px; display: block; margin: 0 auto 1.25rem; }
+        h1 { color: #FFD028; font-size: 1.9rem; line-height: 1.2; margin-bottom: 0.5rem; }
+        main {
+            flex: 1; background: #FAF9F6; border-radius: 36px 36px 0 0;
+            padding: 2rem 1.5rem 3rem;
+        }
+        .in { max-width: 420px; margin: 0 auto; }
+        h2 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+        .step { margin-bottom: 2rem; }
+        .button {
+            display: block; background: #5246EF; color: #fff; text-align: center;
+            text-decoration: none; font-weight: 600; padding: 0.95rem;
+            border-radius: 16px; margin-top: 0.75rem;
+        }
+        .button:focus-visible { outline: 3px solid #FFD028; outline-offset: 2px; }
+        #code {
+            display: block; background: #fff; border: 1px solid #CED0FE;
+            border-radius: 16px; padding: 1rem; text-align: center;
+            font-size: 1.6rem; font-weight: 700; letter-spacing: 0.1em;
+            color: #5246EF; margin-top: 0.75rem;
+        }
+        .small { color: #6B6887; font-size: 0.9rem; }
+        a { color: #5246EF; }
+        [hidden] { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <svg viewBox="0 0 104.641 141.131" role="img" aria-label="Noncents"><path fill="#fff" d="M102.068 6.230L90.510 26.251C96.186 30.667 100.998 36.162 104.641 42.472L83.057 54.933C79.628 48.994 74.335 44.352 67.999 41.728C61.663 39.103 54.638 38.643 48.014 40.418C41.390 42.193 35.536 46.104 31.361 51.545C27.187 56.986 24.923 63.652 24.923 70.510C24.923 77.368 27.187 84.034 31.361 89.475C35.536 94.915 41.390 98.827 48.014 100.602C54.638 102.376 61.663 101.916 67.999 99.292C74.335 96.668 79.628 92.026 83.057 86.087L104.641 98.548C98.468 109.238 88.941 117.594 77.536 122.318C66.132 127.042 53.487 127.871 41.563 124.676C39.310 124.072 37.106 123.330 34.963 122.459L24.185 141.131L13.393 134.899L24.008 116.511C19.315 113.239 15.118 109.246 11.589 104.646C4.074 94.853 0.000 82.854 0.000 70.510C0.000 58.165 4.074 46.167 11.589 36.373C19.104 26.580 29.640 19.539 41.563 16.344C53.487 13.149 66.132 13.977 77.536 18.701C78.327 19.029 79.109 19.375 79.881 19.737L91.276 0.000L102.068 6.230Z"/></svg>
+        <h1>You’re invited</h1>
+        <p>Someone wants to share a budget with you in Noncents, the app that shows what your spending costs in work time.</p>
+    </header>
+    <main>
+        <div class="in">
+            <div class="step">
+                <h2>1. Get Noncents</h2>
+                <p>It’s for Android for now.</p>
+                <a class="button" href="https://play.google.com/store/apps/details?id=co.paymentalist.noncents">Get it on Google Play</a>
+            </div>
+            <div class="step">
+                <h2>2. Join the budget</h2>
+                <p>In the app, tap <strong>Budgets</strong>, then <strong>Join with a code</strong>.</p>
+                <strong id="code" hidden></strong>
+                <p id="none" hidden>This link is missing its code. Ask whoever sent it for a new one.</p>
+                <noscript><p>Your code is at the end of this page’s address, after the #.</p></noscript>
+            </div>
+            <p class="small">You choose what you share. What you earn is never shown to anyone in the budget. Read the <a href="/noncents/privacy/">privacy policy</a>.</p>
+        </div>
+    </main>
+    <script>
+        function show() {
+            var code = location.hash.slice(1).toUpperCase().replace(/[\s-]/g, '');
+            var ok = /^[A-HJ-NP-Z2-9]{8}$/.test(code);
+            document.getElementById('code').textContent = ok ? code.slice(0, 4) + '-' + code.slice(4) : '';
+            document.getElementById('code').hidden = !ok;
+            document.getElementById('none').hidden = ok;
+        }
+        window.addEventListener('hashchange', show);
+        show();
+    </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "co.paymentalist.noncents",
+      "sha256_cert_fingerprints": [
+        "9E:3D:34:0D:75:33:37:B9:04:EE:B4:A2:C5:98:2B:97:DE:5F:55:9A:81:9C:2B:0D:46:FA:22:C3:BF:42:94:C4"
+      ]
+    }
+  }
+]
